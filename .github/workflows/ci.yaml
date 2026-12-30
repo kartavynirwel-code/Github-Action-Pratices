@@ -1,17 +1,18 @@
-name: Ubuntu Test Workflow
+name: Tester
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: 
 
+  
 jobs:
-  run-check:
-    runs-on: ubuntu-22.04
-
+  test:    
+    runs-on: ubuntu-latest   
+    
     steps:
-      - name: Print greeting
-        run: echo "Hello! Ubuntu 22.04 runner is working."
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
 
-      - name: Check system info
+      - name: echo
         run: |
-          echo "Current date: $(date)"
-          lsb_release -a
+          echo Bla  
